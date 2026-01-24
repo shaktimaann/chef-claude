@@ -1,92 +1,253 @@
-.header{
-    display: flex;
-    align-items: center;
-   height: 80px;
-justify-content: center;
-opacity: 1;
-padding-top: 24px;
-padding-right: 16px;
-padding-bottom: 24px;
-padding-left: 16px;
+/* ------------------ Global ------------------ */
 
-box-shadow: 0px 1px 2px 0px #0000000F;
-box-shadow: 0px 1px 3px 0px #0000001A;
+* {
+    box-sizing: border-box;
+}
 
-gap: 1.1rem;
-
-
-
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background-color: #f0f0e8;
+    color: #1f2937;
 }
 
 
-.header>img{
+/* ------------------ Header ------------------ */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 80px;
+    gap: 1rem;
+
+    background: #fafaf6;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.header > img {
     max-width: 50px;
     height: 62px;
 }
 
-.header > h1{
+.header > h1 {
     font-weight: 400;
-font-size: 2rem;
-line-height: 60px;
-letter-spacing: -10%;
-
+    font-size: 2rem;
+    line-height: 1;
 }
 
 
-.add-ingredient-form{
+/* ------------------ Main Container ------------------ */
+
+.app-container {
+    max-width: 800px;
+    margin: 3rem auto;
+
+    background: #fafaf6;
+
+    padding: 2.5rem;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.05),
+        0 12px 30px rgba(0,0,0,0.08);
+}
+
+main {
+    padding: 0;
+}
+
+
+/* ------------------ Add Ingredient Form ------------------ */
+
+.add-ingredient-form {
     display: flex;
     justify-content: center;
-    margin-top: 4rem;
     gap: 12px;
 
-
-}
-body{
-    margin: 0;
-    font-family: Inter,sans-serif;
-    background-color: #f0f0e8;
+    margin: 2rem 0 3rem;
 }
 
+.add-ingredient-form > input {
+
+    padding: 10px 14px;
+
+    border-radius: 8px;
+    border: 1px solid #D1D5DB;
+
+    font-size: 0.95rem;
+
+    flex-grow: 1;
+    max-width: 420px;
+
+    transition: all 0.2s ease;
+}
+
+.add-ingredient-form > input:focus {
+    outline: none;
+    border-color: #D17557;
+    box-shadow: 0 0 0 3px rgba(209,117,87,0.15);
+}
 
 .add-ingredient-form > button {
+
     width: 12rem;
-height: 3rem;
-opacity: 1;
-padding-top: 9px;
-padding-right: 17px;
-padding-bottom: 9px;
-padding-left: 17px;
-border-radius: 6px;
+    height: 3rem;
 
-background: #141413;
+    border-radius: 8px;
 
-color: white;
-border: none;
-font-family: Inter,sans-serif;
-font-size: 0.9rem;
-font-weight: 500;
+    background: #141413;
 
+    color: white;
+    border: none;
+
+    font-family: Inter, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    cursor: pointer;
 }
 
 
-.add-ingredient-form > input{
+/* ------------------ Buttons (Global Effects) ------------------ */
 
-opacity: 1;
-padding-top: 9px;
-padding-right: 13px;
-padding-bottom: 9px;
-padding-left: 13px;
-border-radius: 6px;
-border-width: 1px;
-border: 1px solid #D1D5DB;
-flex-grow: 1;
-min-width: 150px;
-max-width: 400px;
+button {
+    transition: all 0.2s ease;
+}
 
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
 
+button:active {
+    transform: translateY(0);
 }
 
 
-main{
-    padding: 10px 10px 10px 10px;
+/* ------------------ Ingredients List ------------------ */
+
+ul.ingredients-list {
+
+    margin: 1.5rem 0 3rem;
+
+    padding: 1rem 1.5rem 1rem 2rem;
+
+    background: #ffffff;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+ul.ingredients-list > li {
+    color: #475467;
+    line-height: 28px;
+}
+
+
+/* ------------------ Get Recipe Box ------------------ */
+
+.get-recipe-container {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1.5rem;
+
+    background: #fff7f4;
+
+    padding: 1.5rem 2rem;
+
+    border-radius: 10px;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.get-recipe-container h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.get-recipe-container p {
+    color: #6B7280;
+    font-size: 0.875rem;
+    line-height: 20px;
+}
+
+.get-recipe-container button {
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #D17557;
+
+    color: #FAFAF8;
+
+    padding: 9px 17px;
+
+    font-family: Inter, sans-serif;
+
+    font-size: 0.875rem;
+
+    cursor: pointer;
+
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ------------------ Suggested Recipe Output ------------------ */
+
+.suggested-recipe-container {
+
+    margin-top: 2rem;
+
+    background: white;
+
+    padding: 2rem;
+
+    border-radius: 10px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+
+    color: #374151;
+
+    line-height: 1.7;
+
+    font-size: 1.05rem;
+}
+
+.suggested-recipe-container ul li,
+.suggested-recipe-container ol li {
+    margin-bottom: 8px;
+}
+
+
+/* ------------------ Responsive (Mobile) ------------------ */
+
+@media (max-width: 600px) {
+
+    .app-container {
+        padding: 1.5rem;
+        margin: 1.5rem;
+    }
+
+    .add-ingredient-form {
+        flex-direction: column;
+    }
+
+    .add-ingredient-form > button {
+        width: 100%;
+    }
+
+    .get-recipe-container {
+        flex-direction: column;
+        text-align: center;
+    }
 }
